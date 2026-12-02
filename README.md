@@ -8,7 +8,7 @@ Open `index.html` in a browser. It needs no build step and no dependencies.
 
 ## Add a project
 
-Edit `projects.js`. Each entry takes a title, status, year, summary, tags, an accent color, and optional `image`, `link`, and `source` fields.
+Edit `projects.js`. Each entry takes a title, status, year, summary, and tags, plus optional `image`, `tone`, `link`, and `source` fields.
 
 ## Controls
 

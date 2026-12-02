@@ -5,7 +5,6 @@
   const viewport = $("viewport");
   const cylinder = $("cylinder");
   const details = $("details");
-  const root = document.documentElement;
 
   const MIN_SLOTS = 12;               // keeps spacing nice when there are only a few projects
   const slots = Math.max(projects.length, MIN_SLOTS);
@@ -29,12 +28,15 @@
       .map((w) => w[0].toUpperCase())
       .join("");
 
-  const artFor = (p) => {
-    const a = p.accent || "#5b7ea6";
+  // Graphite tones, varied slightly per card so neighbours read as separate.
+  const GRAYS = ["#5a5754", "#4c4b4e", "#56524f", "#48494c", "#5d5955", "#4f4e51"];
+
+  const artFor = (p, i) => {
     if (p.image) return `url("${p.image}")`;
+    const g = p.tone || GRAYS[i % GRAYS.length];
     return [
-      `radial-gradient(120% 80% at 20% 0%, color-mix(in srgb, ${a} 70%, white 12%) 0%, transparent 60%)`,
-      `linear-gradient(160deg, ${a} 0%, color-mix(in srgb, ${a} 30%, #0b0f17) 100%)`,
+      `radial-gradient(120% 70% at 15% 0%, rgba(240, 228, 212, 0.22) 0%, transparent 60%)`,
+      `linear-gradient(165deg, ${g} 0%, #1b1b1d 100%)`,
     ].join(", ");
   };
 
@@ -53,7 +55,7 @@
     card.setAttribute("aria-label", p.title);
 
     const art = el("div", "card__art");
-    art.style.backgroundImage = artFor(p);
+    art.style.backgroundImage = artFor(p, i);
     card.appendChild(art);
 
     if (!p.image) card.appendChild(el("div", "card__monogram", initials(p.title)));
@@ -110,7 +112,6 @@
     position = i;
     render();
     dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
-    root.style.setProperty("--accent", projects[i].accent || "#5b7ea6");
 
     if (changed && !instant) {
       details.classList.add("is-swapping");
