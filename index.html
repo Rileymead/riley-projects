@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riley Mead — Workbench</title>
+  <meta name="description" content="Things Riley Mead is working on." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__tint" id="tint"></div>
+    <div class="backdrop__grain"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__name">Riley Mead</span>
+      <span class="brand__divider"></span>
+      <span class="brand__section">Workbench</span>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__count" id="count"></span>
+      <span class="topbar__clock" id="clock"></span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="viewport" id="viewport" tabindex="0" aria-label="Projects carousel. Use left and right arrow keys to browse.">
+      <div class="cylinder" id="cylinder"></div>
+    </div>
+
+    <section class="details" id="details" aria-live="polite">
+      <div class="details__meta">
+        <span class="status" id="d-status"></span>
+        <span class="details__year" id="d-year"></span>
+      </div>
+      <h1 class="details__title" id="d-title"></h1>
+      <p class="details__summary" id="d-summary"></p>
+      <ul class="tags" id="d-tags"></ul>
+      <div class="actions" id="d-actions"></div>
+    </section>
+  </main>
+
+  <footer class="hints">
+    <span><kbd>←</kbd><kbd>→</kbd> Browse</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span class="hints__dots" id="dots"></span>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
