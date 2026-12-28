@@ -166,6 +166,7 @@
     else if (e.key === "ArrowLeft" || e.key === "a") select(index - 1);
     else if (e.key === "Home") select(0);
     else if (e.key === "End") select(projects.length - 1);
+    else if (e.key === "c" || e.key === "C") location.href = "contact.html";
     else if (e.key === "Enter" && document.activeElement?.tagName !== "A") openActive();
     else return;
     e.preventDefault();

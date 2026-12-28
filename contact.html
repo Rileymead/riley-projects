@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Riley Mead</title>
+  <meta name="description" content="How to reach Riley Mead." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__beam"></div>
+    <canvas class="backdrop__particles" id="particles"></canvas>
+    <div class="backdrop__vignette"></div>
+    <div class="backdrop__grain"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__name">Riley Mead</span>
+      <span class="brand__divider"></span>
+      <span class="brand__section">Contact</span>
+    </div>
+    <div class="topbar__right">
+      <a class="topbar__back" href="index.html">
+        <span aria-hidden="true">←</span> Back to Workbench
+      </a>
+    </div>
+  </header>
+
+  <main class="contact">
+    <p class="contact__eyebrow">Get in touch</p>
+    <h1 class="contact__title">Say hello</h1>
+    <p class="contact__lede">Questions, ideas, or something you'd like to build together.</p>
+    <ul class="contact__list" id="contact-list"></ul>
+  </main>
+
+  <footer class="hints">
+    <span><kbd>Esc</kbd> Back</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="contact.js"></script>
+  <script>
+    (() => {
+      const c = window.CONTACT || {};
+      const list = document.getElementById("contact-list");
+      const toast = document.getElementById("toast");
+
+      const ICONS = {
+        email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+        github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+        linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+      };
+
+      const pretty = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+      const rows = [
+        c.email && { key: "email", label: "Email", value: c.email, href: `mailto:${c.email}`, action: "Copy", copy: c.email },
+        c.github && { key: "github", label: "GitHub", value: pretty(c.github), href: c.github, action: "Open ↗" },
+        c.linkedin && { key: "linkedin", label: "LinkedIn", value: pretty(c.linkedin), href: c.linkedin, action: "Open ↗" },
+      ].filter(Boolean);
+
+      if (!rows.length) {
+        list.outerHTML = '<p class="contact__empty">Contact details coming soon.</p>';
+      }
+
+      for (const r of rows) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.className = "contact-row";
+        a.href = r.href;
+        if (r.key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = `
+          <span class="contact-row__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.key]}</svg></span>
+          <span class="contact-row__text">
+            <span class="contact-row__label"></span>
+            <span class="contact-row__value"></span>
+          </span>
+          <span class="contact-row__action"></span>`;
+        a.querySelector(".contact-row__label").textContent = r.label;
+        a.querySelector(".contact-row__value").textContent = r.value;
+        a.querySelector(".contact-row__action").textContent = r.action;
+
+        if (r.copy) {
+          a.querySelector(".contact-row__action").addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+              await navigator.clipboard.writeText(r.copy);
+              show("Email copied");
+            } catch {
+              location.href = r.href;
+            }
+          });
+        }
+        li.appendChild(a);
+        list.appendChild(li);
+      }
+
+      let t;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("is-visible");
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove("is-visible"), 1600);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") location.href = "index.html";
+      });
+    })();
+  </script>
+  <script src="particles.js"></script>
+</body>
+</html>

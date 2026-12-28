@@ -90,7 +90,7 @@ body {
 .topbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   padding: 28px 48px 0;
   font-size: 14px;
   letter-spacing: 0.02em;
@@ -118,6 +118,196 @@ body {
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
+
+/* ── Contact bar (under the name) ─────────────────────── */
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+
+.contact-bar svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-bar__chev {
+  width: 13px !important;
+  height: 13px !important;
+  opacity: 0.6;
+  transition: transform 200ms ease;
+}
+
+.contact-bar:hover,
+.contact-bar:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+.contact-bar:hover .contact-bar__chev { transform: translateX(2px); }
+
+/* ── Contact page ────────────────────────────────────── */
+
+.topbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.topbar__back:hover,
+.topbar__back:focus-visible { color: var(--text); outline: none; }
+
+.contact {
+  align-self: center;
+  width: min(520px, calc(100% - 40px));
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.contact__title {
+  margin-top: 12px;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.contact__lede {
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact__list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms var(--ease);
+}
+
+.contact-row:hover,
+.contact-row:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 18px 40px rgba(0, 0, 0, 0.4);
+  transform: scale(1.015);
+  outline: none;
+}
+
+.contact-row__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #55524f, #222224);
+}
+
+.contact-row__icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #ecebe8;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-row__text { display: grid; gap: 3px; min-width: 0; flex: 1; }
+
+.contact-row__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.contact-row__value {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-row__action {
+  flex: none;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.contact__empty {
+  margin-top: 32px;
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  transform: translate(-50%, 10px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #121214;
+  background: #e9e7e3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* ── Stage / carousel ─────────────────────────────────── */
 
@@ -371,6 +561,7 @@ kbd {
   :root { --card-w: 190px; --card-h: 250px; }
   .topbar { padding: 20px 20px 0; }
   .topbar__count { display: none; }
+  .brand-block { gap: 10px; }
   .hints { padding: 0 20px 20px; }
   .hints > span:not(.hints__dots) { display: none; }
   .hints__dots { margin: 0 auto; }

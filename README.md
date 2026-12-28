@@ -10,8 +10,13 @@ Open `index.html` in a browser. It needs no build step and no dependencies.
 
 Edit `projects.js`. Each entry takes a title, status, year, summary, and tags, plus optional `image`, `tone`, `link`, and `source` fields.
 
+## Contact details
+
+Edit `contact.js`. Any field left empty is hidden on the contact page.
+
 ## Controls
 
 - ← / → (or A / D): browse
 - Scroll, drag, or swipe: browse
 - Enter, or click the focused card: open
+- C: contact page (Esc to come back)
