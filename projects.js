@@ -35,13 +35,7 @@ window.PROJECTS = [
     tags: ["Swift", "SwiftUI", "iOS", "Swift Student Challenge"],
     source: "https://github.com/Rileymead/Chalkwise",
   },
-  {
-    title: "Project Two",
-    status: "Prototype",
-    year: "2026",
-    summary: "Placeholder — swap this out for a real project in projects.js.",
-    tags: ["Placeholder"],
-  },
+
   {
     title: "Project Three",
     status: "In progress",
