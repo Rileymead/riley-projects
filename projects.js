@@ -15,12 +15,12 @@
 window.PROJECTS = [
   {
     title: "EventU",
-    status: "",
-    year: "",
-    summary: "Description coming soon.",
-    tags: [],
-    link: "",
-    source: "",
+    status: "In progress",
+    year: "2026",
+    summary: "An interactive 3D event map of the UNL campus: buildings from OpenStreetMap, event markers, and a list you can filter by day, category and place.",
+    tags: ["TypeScript", "MapLibre", "deck.gl", "Vite", "PWA"],
+    link: "https://rileymead.github.io/EventsU/",
+    source: "https://github.com/rileymead/EventsU",
   },
 
   {
