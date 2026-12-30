@@ -59,10 +59,11 @@ window.PROJECTS = [
   },
   {
     title: "Startup Dispatch",
-    status: "",
-    year: "",
-    summary: "An Instagram page. Description coming soon.",
-    tags: ["Instagram"],
+    image: "assets/startup-dispatch-card.svg",
+    status: "In progress",
+    year: "2026",
+    summary: "Daily startup news, explained fast. An Instagram account that covers the startup and tech stories that matter, in about a minute.",
+    tags: ["Instagram", "Startup news", "Brand design"],
     link: "https://www.instagram.com/startupdispatch/",
   },
 
