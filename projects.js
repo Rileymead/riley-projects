@@ -17,7 +17,7 @@
 window.PROJECTS = [
   {
     title: "EventU",
-    logo: "assets/eventu-logo.svg",
+    image: "assets/eventu-card.svg",
     status: "In progress",
     year: "2026",
     summary: "An interactive 3D event map of the UNL campus: buildings from OpenStreetMap, event markers, and a list you can filter by day, category and place.",
