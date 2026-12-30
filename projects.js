@@ -58,12 +58,14 @@ window.PROJECTS = [
     tags: ["Placeholder"],
   },
   {
-    title: "Project Six",
-    status: "Paused",
-    year: "2025",
-    summary: "Placeholder — swap this out for a real project in projects.js.",
-    tags: ["Placeholder"],
+    title: "Startup Dispatch",
+    status: "",
+    year: "",
+    summary: "An Instagram page. Description coming soon.",
+    tags: ["Instagram"],
+    link: "https://www.instagram.com/startupdispatch/",
   },
+
   {
     title: "Workbench",
     logo: "assets/workbench-logo.svg",
