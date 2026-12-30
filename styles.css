@@ -8,8 +8,9 @@
   --glass: rgba(255, 255, 255, 0.04);
   --glow: #d9c3a5;
 
-  --card-w: 260px;
-  --card-h: 340px;
+  /* cards shrink on short windows so the buttons below always fit */
+  --card-h: clamp(150px, calc(100vh - 470px), 340px);
+  --card-w: calc(var(--card-h) * 0.765);
   --radius: 14px;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
@@ -20,11 +21,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html { height: 100%; }
+body { min-height: 100%; }
 
 body {
   background: var(--bg-0);
-  overflow: hidden;
+  overflow-x: hidden;   /* the page scrolls only if a very short window can't fit everything */
   display: grid;
   grid-template-rows: auto 1fr auto;
   user-select: none;
@@ -326,7 +328,7 @@ body {
   outline: none;
   cursor: grab;
   touch-action: pan-y;
-  min-height: calc(var(--card-h) + 80px);
+  min-height: calc(var(--card-h) + 40px);
 }
 
 .viewport.is-dragging { cursor: grabbing; }
@@ -586,7 +588,7 @@ kbd {
 /* ── Small screens ───────────────────────────────────── */
 
 @media (max-width: 640px) {
-  :root { --card-w: 190px; --card-h: 250px; }
+  :root { --card-h: clamp(150px, calc(100vh - 520px), 250px); }
   .topbar { padding: 20px 20px 0; }
   .topbar__count { display: none; }
   .brand-block { gap: 10px; }
