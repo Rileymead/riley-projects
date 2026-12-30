@@ -14,14 +14,15 @@
 
 window.PROJECTS = [
   {
-    title: "Workbench",
-    status: "In progress",
-    year: "2026",
-    summary: "This page. A quiet home base for everything I'm building, tinkering with, or thinking about.",
-    tags: ["HTML", "CSS", "JavaScript"],
+    title: "EventU",
+    status: "",
+    year: "",
+    summary: "Description coming soon.",
+    tags: [],
     link: "",
-    source: "https://github.com/rileymead/riley-projects",
+    source: "",
   },
+
   {
     title: "Project Two",
     status: "Prototype",
@@ -56,5 +57,14 @@ window.PROJECTS = [
     year: "2025",
     summary: "Placeholder — swap this out for a real project in projects.js.",
     tags: ["Placeholder"],
+  },
+  {
+    title: "Workbench",
+    status: "In progress",
+    year: "2026",
+    summary: "This page. A quiet home base for everything I'm building, tinkering with, or thinking about.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "",
+    source: "https://github.com/rileymead/riley-projects",
   },
 ];
