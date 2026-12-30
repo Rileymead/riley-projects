@@ -7,7 +7,9 @@
 //  summary   – one or two sentences
 //  tags      – short list of tools / topics
 //  tone      – optional card color (defaults to a graphite gray)
-//  image     – optional path/URL to a cover image (otherwise a monogram is drawn)
+//  image     – optional path/URL to a full-bleed cover image
+//  logo      – optional path/URL to a logo shown centered on the card
+//              (with neither, the project's initials are drawn)
 //  link      – optional live link
 //  source    – optional repo link
 // ─────────────────────────────────────────────────────────────
@@ -15,6 +17,7 @@
 window.PROJECTS = [
   {
     title: "EventU",
+    logo: "assets/eventu-logo.svg",
     status: "In progress",
     year: "2026",
     summary: "An interactive 3D event map of the UNL campus: buildings from OpenStreetMap, event markers, and a list you can filter by day, category and place.",

@@ -371,6 +371,19 @@ body {
   color: rgba(255, 255, 255, 0.42);
 }
 
+.card__logo {
+  position: absolute;
+  inset: 0 0 40px;
+  display: grid;
+  place-items: center;
+}
+
+.card__logo img {
+  width: 42%;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
 .card__label {
   position: absolute;
   left: 0;

@@ -58,7 +58,17 @@
     art.style.backgroundImage = artFor(p, i);
     card.appendChild(art);
 
-    if (!p.image) card.appendChild(el("div", "card__monogram", initials(p.title)));
+    if (p.logo && !p.image) {
+      const wrap = el("div", "card__logo");
+      const img = el("img");
+      img.src = p.logo;
+      img.alt = "";
+      img.draggable = false;
+      wrap.appendChild(img);
+      card.appendChild(wrap);
+    } else if (!p.image) {
+      card.appendChild(el("div", "card__monogram", initials(p.title)));
+    }
     card.appendChild(el("div", "card__label", p.title));
 
     card.addEventListener("click", () => {
