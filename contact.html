@@ -73,7 +73,8 @@
         const a = document.createElement("a");
         a.className = "contact-row";
         a.href = r.href;
-        if (r.key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+        const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
+        if (r.key !== "email" && !framed) { a.target = "_blank"; a.rel = "noopener"; }
         a.innerHTML = `
           <span class="contact-row__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.key]}</svg></span>
           <span class="contact-row__text">

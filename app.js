@@ -188,18 +188,24 @@
     }
   }
 
+  // Inside a frame (like a preview), a plain link is opened outside by the host page;
+  // many sites, Instagram included, refuse to load inside a frame. On its own page, use a new tab.
+  const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
+
   function button(label, href, primary) {
     const a = el("a", `btn${primary ? " btn--primary" : ""}`, label);
     a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (!framed) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
     return a;
   }
 
+  // Open the focused project by clicking its first button, so it behaves exactly like the button.
   function openActive() {
-    const p = projects[index];
-    const href = p && (p.link || p.source);
-    if (href) window.open(href, "_blank", "noopener");
+    const a = $("d-actions").querySelector("a");
+    if (a) a.click();
   }
 
   // ── Input: keyboard ─────────────────────────────────────
