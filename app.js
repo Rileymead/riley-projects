@@ -6,13 +6,24 @@
   const cylinder = $("cylinder");
   const details = $("details");
 
-  const MIN_SLOTS = 12;               // keeps spacing nice when there are only a few projects
-  const slots = Math.max(projects.length, MIN_SLOTS);
-  const step = 360 / slots;
+  const N = projects.length;
+  const step = 360 / Math.max(N, 1);  // every card gets an equal slice of the ring
+
+  // Two ring shapes to compare: "tilted" (seen from slightly above) and "level" (eye level).
+  const RINGS = ["tilted", "level"];
+  let ring = (() => {
+    const q = new URLSearchParams(location.search).get("ring");
+    if (RINGS.includes(q)) return q;
+    try { return RINGS.includes(localStorage.getItem("ring")) ? localStorage.getItem("ring") : "tilted"; }
+    catch { return "tilted"; }
+  })();
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let index = 0;                      // selected project
-  let position = 0;                   // current (possibly fractional) rotation, in cards
-  let radius = 0;
+  let position = 0;                   // current rotation, in cards (unbounded: the ring wraps)
+  let target = 0;                     // where position is easing to
+  let cardW = 260;
   const cards = [];
   const dots = [];
 
@@ -91,37 +102,75 @@
 
   // ── Layout ──────────────────────────────────────────────
 
+  const mod = (v, n) => ((v % n) + n) % n;
+  const wrapDeg = (d) => mod(d + 180, 360) - 180;   // -180..180
+
   function layout() {
-    const w = cards[0] ? cards[0].offsetWidth : 260;
-    const gap = w * 0.08;
-    radius = (w / 2 + gap) / Math.tan((step / 2) * (Math.PI / 180));
-    cards.forEach((card, i) => {
-      card.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
-    });
-    render();
+    cardW = cards[0] ? cards[0].offsetWidth : 260;
+    document.body.dataset.ring = ring;
+    render(performance.now());
   }
 
-  function render() {
-    cylinder.style.transform = `translateZ(${-radius}px) rotateY(${-position * step}deg)`;
+  function render(t) {
+    const w = cardW;
+    // Ring radius: wide enough that neighbours don't overlap.
+    const R = ring === "tilted" ? w * Math.max(1.55, N * 0.24) : w * Math.max(1.1, N * 0.17);
+    const lift = ring === "tilted" ? w * 0.85 : 0;     // how much higher the back of the ring sits
 
     cards.forEach((card, i) => {
-      const d = Math.abs(i - position);
-      card.style.opacity = d > 4.5 ? 0 : clamp(1 - d * 0.2, 0.12, 1);
-      card.style.filter = `brightness(${clamp(1 - d * 0.22, 0.35, 1)}) saturate(${clamp(1 - d * 0.25, 0.4, 1)})`;
-      card.classList.toggle("is-active", i === index && Math.abs(position - index) < 0.01);
+      const a = wrapDeg((i - position) * step);        // 0 = front, ±180 = back
+      const rad = (a * Math.PI) / 180;
+      const x = Math.sin(rad) * R;
+      const z = (Math.cos(rad) - 1) * R;               // front card sits at z = 0
+      const back = (1 - Math.cos(rad)) / 2;            // 0 at the front, 1 at the back
+      const bob = reduced ? 0 : Math.sin(t * 0.0011 + i * 1.7) * 5;
+      const y = -back * lift + bob;
+
+      let rot;
+      if (ring === "tilted") {
+        rot = a * 0.35;                                 // mostly facing you, turned a little
+      } else {
+        rot = Math.abs(a) <= 90 ? a : a - Math.sign(a) * 180; // tangent to the ring, never back-to-front
+      }
+
+      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg)`;
+
+      const blur = clamp((back - 0.15) * 4, 0, 3);
+      const bright = clamp(1 - back * 0.6, 0.4, 1);
+      card.style.filter = `brightness(${bright.toFixed(3)}) saturate(${clamp(1 - back * 0.6, 0.4, 1).toFixed(3)}) blur(${blur.toFixed(2)}px)`;
+      card.style.opacity = clamp(1.15 - back * 0.55, 0.5, 1).toFixed(3);
+      card.style.zIndex = String(1000 - Math.round(back * 1000));
+      card.classList.toggle("is-active", i === index && Math.abs(position - target) < 0.02);
     });
+  }
+
+  // Ease position toward target every frame; the float keeps the loop running.
+  function frame(t) {
+    if (!dragging) {
+      const d = target - position;
+      position = Math.abs(d) < 0.0005 ? target : position + d * (reduced ? 1 : 0.12);
+    }
+    render(t);
+    requestAnimationFrame(frame);
   }
 
   // ── Selection ───────────────────────────────────────────
 
-  function select(i, { instant = false } = {}) {
-    if (!projects.length) return;
-    i = clamp(i, 0, projects.length - 1);
-    const changed = i !== index;
-    index = i;
-    position = i;
-    render();
-    dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
+  // Go to project i by the shortest way round, or move by a relative step.
+  function select(i, { instant = false, by = null } = {}) {
+    if (!N) return;
+    if (by != null) target = Math.round(target) + by;
+    else {
+      const cur = mod(Math.round(target), N);
+      let delta = mod(i - cur, N);
+      if (delta > N / 2) delta -= N;
+      target = Math.round(target) + delta;
+    }
+    if (instant) position = target;
+    const next = mod(target, N);
+    const changed = next !== index;
+    index = next;
+    dots.forEach((d, k) => d.classList.toggle("is-active", k === index));
 
     if (changed && !instant) {
       details.classList.add("is-swapping");
@@ -131,7 +180,7 @@
         details.classList.remove("is-swapping");
       }, 180);
     } else {
-      fillDetails(projects[i]);
+      fillDetails(projects[index]);
     }
   }
 
@@ -172,10 +221,11 @@
   // ── Input: keyboard ─────────────────────────────────────
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "d") select(index + 1);
-    else if (e.key === "ArrowLeft" || e.key === "a") select(index - 1);
+    if (e.key === "ArrowRight" || e.key === "d") select(0, { by: 1 });
+    else if (e.key === "ArrowLeft" || e.key === "a") select(0, { by: -1 });
     else if (e.key === "Home") select(0);
-    else if (e.key === "End") select(projects.length - 1);
+    else if (e.key === "End") select(N - 1);
+    else if (e.key === "v" || e.key === "V") setRing(ring === "tilted" ? "level" : "tilted");
     else if (e.key === "c" || e.key === "C") location.href = "contact.html";
     else if (e.key === "Enter" && document.activeElement?.tagName !== "A") openActive();
     else return;
@@ -194,7 +244,7 @@
       const now = performance.now();
       if (now < wheelLock) return;
       wheelLock = now + 320;
-      select(index + Math.sign(delta));
+      select(0, { by: Math.sign(delta) });
     },
     { passive: false }
   );
@@ -222,21 +272,17 @@
       viewport.classList.add("is-dragging");
     }
     if (!moved) return;
-    const w = cards[0] ? cards[0].offsetWidth : 260;
-    const max = projects.length - 1;
-    let p = dragStartPos - dx / (w * 1.1);
-    // a little resistance past the ends
-    if (p < 0) p = p * 0.3;
-    if (p > max) p = max + (p - max) * 0.3;
-    position = p;
-    render();
+    position = dragStartPos - dx / (cardW * 1.1);
   });
 
   window.addEventListener("pointerup", () => {
     if (!dragging) return;
     dragging = false;
     viewport.classList.remove("is-dragging");
-    if (moved) select(Math.round(position));
+    if (moved) {
+      target = Math.round(position);
+      select(mod(target, N));
+    }
     // let the click handler see `moved` before resetting it
     setTimeout(() => (moved = false), 0);
   });
@@ -252,8 +298,20 @@
 
   // ── Go ──────────────────────────────────────────────────
 
+  // ── Ring shape switch ───────────────────────────────────
+
+  const switches = document.querySelectorAll("[data-ring]");
+  function setRing(r) {
+    ring = r;
+    try { localStorage.setItem("ring", r); } catch {}
+    switches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ring === r)));
+    layout();
+  }
+  switches.forEach((b) => b.addEventListener("click", () => setRing(b.dataset.ring)));
+
   window.addEventListener("resize", layout);
-  layout();
+  setRing(ring);
   select(0, { instant: true });
+  requestAnimationFrame(frame);
   viewport.focus({ preventScroll: true });
 })();

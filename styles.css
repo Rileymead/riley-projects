@@ -319,8 +319,8 @@ body {
 
 .viewport {
   position: relative;
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
+  perspective: 1500px;
+  perspective-origin: 50% 30%;
   display: grid;
   place-items: center;
   outline: none;
@@ -336,10 +336,26 @@ body {
   width: var(--card-w);
   height: var(--card-h);
   transform-style: preserve-3d;
-  transition: transform 700ms var(--ease);
 }
 
-.viewport.is-dragging .cylinder { transition: none; }
+/* tilted ring sits a little lower so the raised back row has room */
+body[data-ring="tilted"] .cylinder { margin-top: 110px; scale: 0.84; }
+
+/* soft warm pool of light under the ring */
+.floor-glow {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--card-h) * 0.5);
+  width: min(1100px, 110vw);
+  height: 160px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(226, 196, 160, 0.16) 0%, rgba(226, 196, 160, 0.06) 45%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+body[data-ring="tilted"] .floor-glow { top: calc(50% + var(--card-h) * 0.5 + 40px); height: 240px; }
+
 
 .card {
   position: absolute;
@@ -349,7 +365,7 @@ body {
   backface-visibility: hidden;
   background: #1d1d20;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  transition: opacity 500ms var(--ease), filter 500ms var(--ease), box-shadow 500ms var(--ease);
+  transition: box-shadow 400ms var(--ease);
   cursor: pointer;
 }
 
@@ -545,6 +561,30 @@ kbd {
   font-size: 11px;
   color: var(--text-dim);
   border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ring-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.ring-switch button {
+  font: inherit;
+  font-size: 11px;
+  color: var(--text-faint);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.ring-switch button[aria-pressed="true"] {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .hints__dots {

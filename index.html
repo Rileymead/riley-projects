@@ -38,6 +38,7 @@
 
   <main class="stage">
     <div class="viewport" id="viewport" tabindex="0" aria-label="Projects carousel. Use left and right arrow keys to browse.">
+      <div class="floor-glow" aria-hidden="true"></div>
       <div class="cylinder" id="cylinder"></div>
     </div>
 
@@ -57,6 +58,10 @@
     <span><kbd>←</kbd><kbd>→</kbd> Browse</span>
     <span><kbd>Enter</kbd> Open</span>
     <span><kbd>C</kbd> Contact</span>
+    <span class="ring-switch" role="group" aria-label="Ring shape">
+      <button type="button" data-ring="tilted" aria-pressed="true">Tilted</button>
+      <button type="button" data-ring="level" aria-pressed="false">Level</button>
+    </span>
     <span class="hints__dots" id="dots"></span>
   </footer>
 
