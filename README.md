@@ -20,4 +20,3 @@ Edit `contact.js`. Any field left empty is hidden on the contact page.
 - Scroll, drag, or swipe: browse
 - Enter, or click the focused card: open
 - C: contact page (Esc to come back)
-- V, or the Tilted / Level switch: change the ring's shape (add `?ring=level` to the URL to start in level mode)

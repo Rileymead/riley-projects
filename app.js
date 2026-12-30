@@ -9,15 +9,6 @@
   const N = projects.length;
   const step = 360 / Math.max(N, 1);  // every card gets an equal slice of the ring
 
-  // Two ring shapes to compare: "tilted" (seen from slightly above) and "level" (eye level).
-  const RINGS = ["tilted", "level"];
-  let ring = (() => {
-    const q = new URLSearchParams(location.search).get("ring");
-    if (RINGS.includes(q)) return q;
-    try { return RINGS.includes(localStorage.getItem("ring")) ? localStorage.getItem("ring") : "tilted"; }
-    catch { return "tilted"; }
-  })();
-
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let index = 0;                      // selected project
@@ -107,15 +98,13 @@
 
   function layout() {
     cardW = cards[0] ? cards[0].offsetWidth : 260;
-    document.body.dataset.ring = ring;
     render(performance.now());
   }
 
   function render(t) {
     const w = cardW;
     // Ring radius: wide enough that neighbours don't overlap.
-    const R = ring === "tilted" ? w * Math.max(1.55, N * 0.24) : w * Math.max(1.1, N * 0.17);
-    const lift = ring === "tilted" ? w * 0.85 : 0;     // how much higher the back of the ring sits
+    const R = w * Math.max(1.1, N * 0.17);
 
     cards.forEach((card, i) => {
       const a = wrapDeg((i - position) * step);        // 0 = front, ±180 = back
@@ -124,19 +113,14 @@
       const z = (Math.cos(rad) - 1) * R;               // front card sits at z = 0
       const back = (1 - Math.cos(rad)) / 2;            // 0 at the front, 1 at the back
       const bob = reduced ? 0 : Math.sin(t * 0.0011 + i * 1.7) * 5;
-      const y = -back * lift + bob;
-
-      let rot;
-      if (ring === "tilted") {
-        rot = a * 0.35;                                 // mostly facing you, turned a little
-      } else {
-        rot = Math.abs(a) <= 90 ? a : a - Math.sign(a) * 180; // tangent to the ring, never back-to-front
-      }
+      const y = bob;
+      // Tangent to the ring; cards on the far side are flipped so they never show their backs.
+      const rot = Math.abs(a) <= 90 ? a : a - Math.sign(a) * 180;
 
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg)`;
 
-      const blur = clamp((back - 0.15) * 4, 0, 3);
-      const bright = clamp(1 - back * 0.6, 0.4, 1);
+      const blur = clamp((back - 0.12) * 6, 0, 4.5);
+      const bright = clamp(1 - back * 0.75, 0.25, 1);
       card.style.filter = `brightness(${bright.toFixed(3)}) saturate(${clamp(1 - back * 0.6, 0.4, 1).toFixed(3)}) blur(${blur.toFixed(2)}px)`;
       card.style.opacity = clamp(1.15 - back * 0.55, 0.5, 1).toFixed(3);
       card.style.zIndex = String(1000 - Math.round(back * 1000));
@@ -225,7 +209,6 @@
     else if (e.key === "ArrowLeft" || e.key === "a") select(0, { by: -1 });
     else if (e.key === "Home") select(0);
     else if (e.key === "End") select(N - 1);
-    else if (e.key === "v" || e.key === "V") setRing(ring === "tilted" ? "level" : "tilted");
     else if (e.key === "c" || e.key === "C") location.href = "contact.html";
     else if (e.key === "Enter" && document.activeElement?.tagName !== "A") openActive();
     else return;
@@ -298,19 +281,8 @@
 
   // ── Go ──────────────────────────────────────────────────
 
-  // ── Ring shape switch ───────────────────────────────────
-
-  const switches = document.querySelectorAll("[data-ring]");
-  function setRing(r) {
-    ring = r;
-    try { localStorage.setItem("ring", r); } catch {}
-    switches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ring === r)));
-    layout();
-  }
-  switches.forEach((b) => b.addEventListener("click", () => setRing(b.dataset.ring)));
-
   window.addEventListener("resize", layout);
-  setRing(ring);
+  layout();
   select(0, { instant: true });
   requestAnimationFrame(frame);
   viewport.focus({ preventScroll: true });

@@ -335,11 +335,12 @@ body {
   position: relative;
   width: var(--card-w);
   height: var(--card-h);
-  transform-style: preserve-3d;
+  /* Cards are stacked by z-index (set in app.js), not by the browser's 3D sort,
+     which can draw a far card over a near one when their edges almost touch. */
+  perspective: 1500px;
+  perspective-origin: 50% 0%;
 }
 
-/* tilted ring sits a little lower so the raised back row has room */
-body[data-ring="tilted"] .cylinder { margin-top: 110px; scale: 0.84; }
 
 /* soft warm pool of light under the ring */
 .floor-glow {
@@ -353,8 +354,6 @@ body[data-ring="tilted"] .cylinder { margin-top: 110px; scale: 0.84; }
   filter: blur(8px);
   pointer-events: none;
 }
-
-body[data-ring="tilted"] .floor-glow { top: calc(50% + var(--card-h) * 0.5 + 40px); height: 240px; }
 
 
 .card {
@@ -561,30 +560,6 @@ kbd {
   font-size: 11px;
   color: var(--text-dim);
   border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.ring-switch {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--glass);
-}
-
-.ring-switch button {
-  font: inherit;
-  font-size: 11px;
-  color: var(--text-faint);
-  background: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 4px 10px;
-  cursor: pointer;
-}
-
-.ring-switch button[aria-pressed="true"] {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .hints__dots {
