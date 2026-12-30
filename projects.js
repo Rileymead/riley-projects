@@ -27,6 +27,15 @@ window.PROJECTS = [
   },
 
   {
+    title: "Chalkwise",
+    image: "assets/chalkwise-card.svg",
+    status: "Prototype",
+    year: "2026",
+    summary: "A patient math tutor for iPhone and iPad. It writes each problem on a whiteboard (a chalkboard in Dark Mode) as it talks, and stops before each step to ask what comes next.",
+    tags: ["Swift", "SwiftUI", "iOS", "Swift Student Challenge"],
+    source: "https://github.com/Rileymead/Chalkwise",
+  },
+  {
     title: "Project Two",
     status: "Prototype",
     year: "2026",
