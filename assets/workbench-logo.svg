@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3a3c"/><stop offset="1" stop-color="#161618"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="18%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#e6d6c4" stop-opacity=".35"/><stop offset="1" stop-color="#e6d6c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3aea7"/><stop offset="1" stop-color="#6a6662"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a8580"/><stop offset="1" stop-color="#4f4c4a"/>
+    </linearGradient>
+    <radialGradient id="dot"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".5" stop-color="#e8b478" stop-opacity=".6"/><stop offset="1" stop-color="#dca064" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect width="64" height="64" rx="15" fill="url(#beam)"/>
+  <!-- side cards, turned away -->
+  <path d="M7 22 L18 19.5 V44.5 L7 42 Z" fill="url(#side)" opacity=".85"/>
+  <path d="M57 22 L46 19.5 V44.5 L57 42 Z" fill="url(#side)" opacity=".85"/>
+  <!-- front card, focused -->
+  <rect x="21" y="15" width="22" height="34" rx="3.4" fill="url(#card)"/>
+  <rect x="21" y="15" width="22" height="34" rx="3.4" fill="none" stroke="#f6f4f0" stroke-width="2"/>
+  <!-- a little bokeh -->
+  <circle cx="49" cy="51" r="4" fill="url(#dot)"/>
+  <circle cx="13" cy="52" r="2.4" fill="url(#dot)"/>
+  <circle cx="54" cy="12" r="1.8" fill="url(#dot)"/>
+</svg>

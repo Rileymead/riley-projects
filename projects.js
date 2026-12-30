@@ -66,6 +66,7 @@ window.PROJECTS = [
   },
   {
     title: "Workbench",
+    logo: "assets/workbench-logo.svg",
     status: "In progress",
     year: "2026",
     summary: "This page. A quiet home base for everything I'm building, tinkering with, or thinking about.",
