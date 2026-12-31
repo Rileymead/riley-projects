@@ -96,7 +96,21 @@
   const mod = (v, n) => ((v % n) + n) % n;
   const wrapDeg = (d) => mod(d + 180, 360) - 180;   // -180..180
 
+  // Reserve room for the tallest project's details, so the cards never move when the text changes.
+  function reserveDetails() {
+    if (!N) return;
+    details.style.minHeight = "0px";
+    let tallest = 0;
+    for (const p of projects) {
+      fillDetails(p);
+      tallest = Math.max(tallest, details.offsetHeight);
+    }
+    fillDetails(projects[index]);
+    details.style.minHeight = tallest + "px";
+  }
+
   function layout() {
+    reserveDetails();
     cardW = cards[0] ? cards[0].offsetWidth : 260;
     render(performance.now());
   }
@@ -238,33 +252,18 @@
     { passive: false }
   );
 
-  // ── Input: drag / swipe ─────────────────────────────────
+  // ── Input: drag (mouse/pen) and swipe (touch) ───────────
 
   let dragStartX = 0;
   let dragStartPos = 0;
   let dragging = false;
   let moved = false;
 
-  viewport.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return;
-    dragging = true;
-    moved = false;
-    dragStartX = e.clientX;
-    dragStartPos = position;
-  });
+  function dragTo(x) {
+    position = dragStartPos - (x - dragStartX) / (cardW * 1.1);
+  }
 
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - dragStartX;
-    if (!moved && Math.abs(dx) > 4) {
-      moved = true;
-      viewport.classList.add("is-dragging");
-    }
-    if (!moved) return;
-    position = dragStartPos - dx / (cardW * 1.1);
-  });
-
-  window.addEventListener("pointerup", () => {
+  function endDrag() {
     if (!dragging) return;
     dragging = false;
     viewport.classList.remove("is-dragging");
@@ -274,7 +273,60 @@
     }
     // let the click handler see `moved` before resetting it
     setTimeout(() => (moved = false), 0);
+  }
+
+  // Mouse and pen. Touch is handled separately below.
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    dragging = true;
+    moved = false;
+    dragStartX = e.clientX;
+    dragStartPos = position;
   });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerType === "touch") return;
+    if (!moved && Math.abs(e.clientX - dragStartX) > 4) {
+      moved = true;
+      viewport.classList.add("is-dragging");
+    }
+    if (moved) dragTo(e.clientX);
+  });
+
+  window.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch") endDrag(); });
+  window.addEventListener("pointercancel", (e) => { if (e.pointerType !== "touch") endDrag(); });
+
+  // Touch: claim sideways swipes for the carousel; leave up/down swipes to scroll the page.
+  let touchStartY = 0;
+  let touchAxis = null;   // null until we know, then "x" or "y"
+
+  viewport.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    dragging = true;
+    moved = false;
+    touchAxis = null;
+    dragStartX = t.clientX;
+    touchStartY = t.clientY;
+    dragStartPos = position;
+  }, { passive: true });
+
+  viewport.addEventListener("touchmove", (e) => {
+    if (!dragging || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - dragStartX;
+    const dy = t.clientY - touchStartY;
+    if (!touchAxis && Math.hypot(dx, dy) > 8) touchAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (touchAxis === "y") { dragging = false; return; }
+    if (touchAxis === "x") {
+      e.preventDefault();          // stop the page or the host app from taking the swipe
+      moved = true;
+      dragTo(t.clientX);
+    }
+  }, { passive: false });
+
+  viewport.addEventListener("touchend", endDrag);
+  viewport.addEventListener("touchcancel", endDrag);
 
   // ── Clock ───────────────────────────────────────────────
 

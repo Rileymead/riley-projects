@@ -348,9 +348,12 @@ body {
 
 /* ── Stage / carousel ─────────────────────────────────── */
 
+/* The carousel has a fixed height and the details below reserve their own space,
+   so switching to a project with more or less text never moves the cards. */
 .stage {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto auto;
+  align-content: center;
   min-height: 0;
 }
 
@@ -363,7 +366,7 @@ body {
   outline: none;
   cursor: grab;
   touch-action: pan-y;
-  min-height: calc(var(--card-h) + 40px);
+  height: calc(var(--card-h) + 40px);
 }
 
 .viewport.is-dragging { cursor: grabbing; }
